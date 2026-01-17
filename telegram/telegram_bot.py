@@ -32,7 +32,7 @@ from transcriber import transcribe_audio
 USER_QUESTION = {}
 
 
-async def post_init(application: Application) -> None: #???
+async def post_init(application: Application) -> None:
     """Set command list shown in Telegram UI."""
     commands = [
         BotCommand("start", "Start speaking practice"),
@@ -103,39 +103,12 @@ async def _process_wav_and_reply(update: Update, wav_path: str, question: str):
 
     await update.message.reply_text(f"Question:\n{question}\n\nFeedback:\n{feedback}")
 
-
-# async def handle_voice_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
-#     q = _get_question_for_user(update.effective_user.id)
-
-#     voice = update.message.voice
-#     if voice.duration and voice.duration > MAX_AUDIO_DURATION_SEC:
-#         await update.message.reply_text(
-#             f"Your voice message is too long ({voice.duration}s). "
-#             f"Please keep it under {MAX_AUDIO_DURATION_SEC}s."
-#         )
-#         return
-
-#     await update.message.reply_text("Thanks! Processing your voice message...")
-
-#     with tempfile.TemporaryDirectory() as td:
-#         ogg_path = os.path.join(td, "voice.ogg")
-#         wav_path = os.path.join(td, "voice.wav")
-
-#         tg_file = await context.bot.get_file(voice.file_id)
-#         await tg_file.download_to_drive(custom_path=ogg_path)
-
-#         convert_to_wav(ogg_path, wav_path)
-#         await _process_wav_and_reply(update, wav_path, q)
-
-
 async def process_telegram_audio(update: Update, context: ContextTypes.DEFAULT_TYPE, file_id: str):
     q = _get_question_for_user(update.effective_user.id)
 
-    # audio = update.message.audio
     await update.message.reply_text("Thanks! Processing your audio file...")
 
     with tempfile.TemporaryDirectory() as td:
-        # Avoid using user-provided filenames (can contain odd characters)
         src_path = os.path.join(td, "audio_input")
         wav_path = os.path.join(td, "audio.wav")
 
